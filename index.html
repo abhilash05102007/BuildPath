@@ -1,0 +1,114 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>BuildPath</title>
+<meta name="description" content="BuildPath — Opportunity Access for Every Student">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<link rel="stylesheet" href="styles.css" charset="utf-8">
+<style>
+  #boot{display:grid;place-items:center;min-height:80vh;color:var(--muted);font-family:var(--display)}
+  #boot .logo{margin:0 auto 12px}
+</style>
+
+<!-- Phase 3: Abstract Geometric 3D Hands Intro Animation -->
+<div id="bp-intro" class="bp-intro" role="dialog" aria-label="BuildPath Welcome">
+  <button type="button" class="bp-intro-skip" id="bpIntroSkip">Skip Intro →</button>
+  <div class="bp-stage">
+    <!-- Left Abstract 3D Geometric Hand -->
+    <svg class="bp-hand bp-hand-left" viewBox="0 0 160 160" aria-hidden="true">
+      <defs>
+        <linearGradient id="bpGradL1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="50%" stop-color="#1e2e6d"/>
+          <stop offset="100%" stop-color="#0d1442"/>
+        </linearGradient>
+        <linearGradient id="bpGradL2" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#c9a54c"/>
+          <stop offset="100%" stop-color="#e8d08a"/>
+        </linearGradient>
+        <linearGradient id="bpGradL3" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#60a5fa"/>
+          <stop offset="100%" stop-color="#1d4ed8"/>
+        </linearGradient>
+      </defs>
+      <polygon points="15,130 50,85 105,55 70,135" fill="url(#bpGradL1)" opacity="0.95"/>
+      <polygon points="50,85 105,55 125,70 70,105" fill="url(#bpGradL3)" opacity="0.9"/>
+      <polygon points="105,55 142,32 152,42 125,70" fill="url(#bpGradL2)"/>
+      <polygon points="125,70 156,58 152,72 118,88" fill="url(#bpGradL2)" opacity="0.92"/>
+      <polygon points="118,88 148,82 142,94 105,102" fill="url(#bpGradL2)" opacity="0.85"/>
+      <polygon points="105,102 135,102 126,112 90,115" fill="url(#bpGradL1)" opacity="0.75"/>
+    </svg>
+    <!-- Right Abstract 3D Geometric Hand -->
+    <svg class="bp-hand bp-hand-right" viewBox="0 0 160 160" aria-hidden="true">
+      <defs>
+        <linearGradient id="bpGradR1" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="50%" stop-color="#1e2e6d"/>
+          <stop offset="100%" stop-color="#0d1442"/>
+        </linearGradient>
+        <linearGradient id="bpGradR2" x1="100%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#c9a54c"/>
+          <stop offset="100%" stop-color="#e8d08a"/>
+        </linearGradient>
+        <linearGradient id="bpGradR3" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#60a5fa"/>
+          <stop offset="100%" stop-color="#1d4ed8"/>
+        </linearGradient>
+      </defs>
+      <polygon points="145,130 110,85 55,55 90,135" fill="url(#bpGradR1)" opacity="0.95"/>
+      <polygon points="110,85 55,55 35,70 90,105" fill="url(#bpGradR3)" opacity="0.9"/>
+      <polygon points="55,55 18,32 8,42 35,70" fill="url(#bpGradR2)"/>
+      <polygon points="35,70 4,58 8,72 42,88" fill="url(#bpGradR2)" opacity="0.92"/>
+      <polygon points="42,88 12,82 18,94 55,102" fill="url(#bpGradR2)" opacity="0.85"/>
+      <polygon points="55,102 25,102 34,112 70,115" fill="url(#bpGradR1)" opacity="0.75"/>
+    </svg>
+    <!-- Subtle Radiant Glowing Effect at Meeting Point -->
+    <div class="bp-glow" aria-hidden="true"></div>
+    <!-- BuildPath Brand Reveal -->
+    <div class="bp-brand-reveal">
+      <div class="bp-brand-mark">B</div>
+      <div class="bp-brand-name">BuildPath</div>
+      <div class="bp-brand-sub">Opportunity Access for Every Student</div>
+    </div>
+  </div>
+</div>
+<script>
+  (function() {
+    var el = document.getElementById('bp-intro');
+    if (!el) return;
+    try {
+      if (sessionStorage.getItem('buildpath_intro_seen') === '1') {
+        el.style.display = 'none';
+        return;
+      }
+    } catch(e) {}
+    function closeIntro() {
+      try { sessionStorage.setItem('buildpath_intro_seen', '1'); } catch(e) {}
+      el.classList.add('done');
+      setTimeout(function() { el.style.display = 'none'; }, 700);
+    }
+    document.getElementById('bpIntroSkip')?.addEventListener('click', closeIntro);
+    setTimeout(closeIntro, 2700);
+  })();
+</script>
+
+<a class="skip" href="#content">Skip to content</a>
+<div id="root" aria-live="polite"><div id="boot"><div style="text-align:center"><span class="logo">B</span><div>Starting BuildPath…</div></div></div></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script>window.BUILDPATH_DEMO = true; window.BUILDPATH_READY = new Promise(function (r) { window.__buildpathResolve = r; }); try { var p = localStorage.getItem('buildpath-palette'); if (p) document.documentElement.dataset.palette = p; } catch (e) {}</script>
+<script src="i18n.js" charset="utf-8"></script>
+<script src="app.js" charset="utf-8"></script>
+<script src="ui.js" charset="utf-8"></script>
+<script src="apply.js" charset="utf-8"></script>
+<script src="pages.js" charset="utf-8"></script>
+<script src="admin.js" charset="utf-8"></script>
+<script src="enhancements.js" charset="utf-8"></script>
+<script type="module" src="server.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://gxrzpxstyhluvtmzxank.supabase.co";
+  const SUPABASE_ANON_KEY = "YOUR_ANON_KEY";
+  window.supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+</script>
+
+</body></html>
